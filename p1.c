@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -11,11 +12,13 @@ Book *books = NULL;
 int count = 0;
 
 void create(void) {
-    int n;
+    int n, i;
+    Book *temp;
+
     printf("Number of books to add: ");
     if (scanf("%d", &n) != 1 || n <= 0) return;
 
-    Book *temp = realloc(books, (count + n) * sizeof *books);
+    temp = realloc(books, (count + n) * sizeof *books);
     if (!temp) {
         puts("Memory allocation failed.");
         return;
@@ -23,7 +26,7 @@ void create(void) {
 
     books = temp;
 
-    for (int i = count; i < count + n; i++) {
+    for (i = count; i < count + n; i++) {
         printf("\nBook %d\nID: ", i + 1);
         if (scanf("%d", &books[i].Book_ID) != 1) return;
 
@@ -53,12 +56,13 @@ void printBook(int i) {
 }
 
 int findBook(void) {
-    int id;
+    int id, i;
+
     printf("Enter Book ID: ");
 
     if (scanf("%d", &id) != 1) return -1;
 
-    for (int i = 0; i < count; i++) {
+    for (i = 0; i < count; i++) {
         if (books[i].Book_ID == id) return i;
     }
 
@@ -67,6 +71,8 @@ int findBook(void) {
 }
 
 void display(void) {
+    int i;
+
     if (!count) {
         puts("No book records.");
         return;
@@ -74,7 +80,7 @@ void display(void) {
 
     puts("ID | Title | Author | Price | Status");
 
-    for (int i = 0; i < count; i++) {
+    for (i = 0; i < count; i++) {
         printBook(i);
     }
 }
