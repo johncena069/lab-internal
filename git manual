@@ -1,0 +1,260 @@
+Program 1: Setting Up and Basic Git Commands
+Aim: Initialize a new Git repository, create a file, add it to the staging area, and commit the changes
+with an appropriate commit message.
+Procedure
+Step 1: Create a directory
+mkdir git-lab
+cd git-lab
+Step 2: Initialize the repository
+git init
+Step 3: Create a file
+echo "# Git Lab" > README.md
+Step 4: Check repository status
+git status
+Step 5: Add the file to the staging area
+git add README.md
+Step 6: Check status
+git status
+Step 7: Commit the changes
+git commit -m "Initial commit"
+Step 8: View the commit history
+git log
+Result
+The Git repository was initialized successfully, and the file was added to the staging area and
+committed.
+
+
+Program 2: Creating and Managing Branches
+Aim: Create a branch named "feature-branch", switch to it, switch back to "master", and merge the
+feature branch into master.
+Procedure
+Step 1: Check existing branches
+git branch
+Step 2: Create the feature branch
+git branch feature-branch
+Step 3: Switch to the feature branch
+git switch feature-branch
+Alternative command
+git checkout feature-branch
+Step 4: Create a feature file
+echo "Feature work" > feature.txt
+Step 5: Add and commit the feature
+git add feature.txt
+git commit -m "Add feature"
+Step 6: Switch to master
+git switch master
+If the repository uses main
+git switch main
+Step 7: Merge the feature branch
+git merge feature-branch
+Step 8: View the history
+git log --oneline --all
+Result
+The feature-branch was successfully merged into the master branch.
+
+
+
+Program 3: Stashing and Applying Changes
+Aim: Temporarily save uncommitted changes, switch branches, and then apply the stashed changes.
+Procedure
+Step 1: Switch to the feature branch
+git switch feature-branch
+Step 2: Modify a file
+echo "New changes" >> feature.txt
+Step 3: Check the changes
+git status
+Step 4: Stash the changes
+git stash
+Step 5: Switch to another branch
+git switch master
+Step 6: Return to the feature branch
+git switch feature-branch
+Step 7: Apply the stashed changes
+git stash apply
+Step 8: Check the status
+git status
+Notes
+• View saved stashes: git stash list
+• Apply and remove the latest stash: git stash pop
+• Remove a stash after applying it: git stash drop
+Result
+The uncommitted changes were successfully stashed and later restored.
+
+
+
+
+Program 4: Cloning a Remote Git Repository
+Aim: Clone a remote Git repository to the local machine.
+Procedure
+Step 1: Obtain the repository URL
+Example:
+https://github.com/username/project.git
+Step 2: Clone the repository
+git clone https://github.com/username/project.git
+Step 3: Enter the cloned repository
+cd project
+Step 4: Check the remote repository
+git remote -v
+Result
+The remote Git repository was successfully cloned to the local machine.
+
+
+
+
+Program 5: Fetching Changes and Rebasing
+Aim: Fetch the latest changes from a remote repository and rebase the local branch onto the updated
+remote branch.
+Procedure
+Step 1: Check the current branch
+git branch
+Step 2: Fetch the latest remote changes
+git fetch origin
+Step 3: Switch to the local branch
+git switch master
+Step 4: Rebase onto the updated remote branch
+git rebase origin/master
+For repositories using main
+git rebase origin/main
+Step 5: View the history
+git log --oneline --graph --all
+Notes
+• If a conflict occurs after resolving it: git add <resolved-file>
+• Continue the rebase: git rebase --continue
+• Cancel the rebase: git rebase --abort
+Result
+The latest remote changes were fetched and the local branch was rebased onto the updated remote
+branch.
+
+
+
+
+
+
+Program 6: Merging with a Custom Commit Message
+Aim: Merge "feature-branch" into "master" while providing a custom merge commit message.
+Procedure
+Step 1: Switch to master
+git switch master
+Step 2: Merge the feature branch with a custom message
+git merge --no-ff feature-branch -m "Merge feature branch into master"
+Step 3: View the merge history
+git log --oneline --graph
+Notes
+• --no-ff forces creation of a merge commit.
+• -m specifies the custom commit message.
+Result
+The feature-branch was successfully merged into master with a custom commit message.
+
+
+
+
+Program 7: Creating a Lightweight Git Tag
+Aim: Create a lightweight Git tag named "v1.0" for a commit in the local repository.
+Procedure
+Step 1: View the current commits
+git log --oneline
+Step 2: Create the lightweight tag
+git tag v1.0
+Step 3: List tags
+git tag
+Step 4: View tag information
+git show v1.0
+Notes
+• To tag a specific commit: git tag v1.0 <commit-id>
+Result
+A lightweight Git tag named v1.0 was successfully created.
+
+
+
+
+Program 8: Cherry-Picking a Range of Commits
+Aim: Cherry-pick a range of commits from "source-branch" into the current branch.
+Procedure
+Step 1: View commits in source-branch
+git log source-branch --oneline
+Example commit history
+a111111 Commit A
+b222222 Commit B
+c333333 Commit C
+d444444 Commit D
+Step 2: Switch to the destination branch
+git switch master
+Step 3: Cherry-pick commits B through D
+git cherry-pick b222222^..d444444
+Notes
+• The range b222222^..d444444 includes commits B, C, and D.
+• If conflicts occur, resolve them, stage the files, and continue with git cherry-pick --continue.
+• To cancel an in-progress cherry-pick: git cherry-pick --abort
+Result
+The selected range of commits from source-branch was successfully applied to the current branch.
+
+
+
+
+Program 9: Viewing Details of a Specific Commit
+Aim: Given a commit ID, view the author, date, commit message, and changes introduced by that
+commit.
+Procedure
+Step 1: Display complete commit details
+git show <commit-id>
+Example
+git show abc123
+Step 2: Display only commit information
+git show --no-patch abc123
+Step 3: Display selected information in a custom format
+git show -s --format="%H%n%an%n%ad%n%s" abc123
+Notes
+• %H = commit hash
+• %an = author name
+• %ad = author date
+• %s = commit subject/message
+Result
+The details of the specified commit were successfully displayed.
+
+
+
+
+
+Program 10: Displaying Commits by Author and Date
+Aim: Display all commits made by the author "JohnDoe" between January 1, 2025 and December 31,
+2025.
+Procedure
+Step 1: Display matching commits
+git log --author="JohnDoe" --since="2025-01-01" --until="2025-12-31 23:59:59"
+Step 2: Display the results in compact form
+git log --author="JohnDoe" --since="2025-01-01" --until="2025-12-31 23:59:59" --oneline
+Result
+All commits matching the specified author and date range were displayed.
+
+
+
+
+Program 11: Displaying the Last Five Commits
+Aim: Display the last five commits in the repository history.
+Procedure
+Step 1: Display the last five commits
+git log -5
+Step 2: Display them in compact form
+git log -5 --oneline
+Result
+The five most recent commits in the repository history were successfully displayed.
+
+
+
+
+Program 12: Reverting a Commit
+Aim: Undo the changes introduced by the commit with the ID "abc123".
+Procedure
+Step 1: Revert the specified commit
+git revert abc123
+Step 2: Check repository status
+git status
+Step 3: View the updated history
+git log --oneline
+Notes
+• git revert creates a new commit that reverses the changes introduced by abc123.
+• This approach preserves the existing commit history and is commonly used for commits that have already
+been shared.
+• If Git opens an editor for the revert commit message, save the message and close the editor.
+Result
+The changes introduced by commit abc123 were successfully undone by creating a new revert commit.
